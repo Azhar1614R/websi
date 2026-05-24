@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Untangle — A quiet tool to figure out if you're facing a real problem, or if your mind is making it bigger than it is. No login. Nothing stored. Just clarity.">
+  <meta name="theme-color" content="#0a0a14">
+  <title>Untangle — Stop Overthinking, Start Seeing Clearly</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Favicon — simple knot emoji -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🪢</text></svg>">
+</head>
+<body>
+  <div class="app">
+
+    <!-- ═══ Progress Bar ═══ -->
+    <div class="progress-container" id="progress-bar">
+      <div class="progress-header">
+        <span class="progress-label">Untangling…</span>
+        <span class="progress-fraction">1 / 5</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill"></div>
+      </div>
+    </div>
+
+    <!-- ═══ Landing Screen ═══ -->
+    <div class="screen active" id="screen-landing">
+      <div class="landing-content">
+
+        <!-- Logo — abstract knot -->
+        <div class="landing-logo" aria-hidden="true">
+          <svg viewBox="0 0 64 64">
+            <path d="M16 48 C16 28, 48 36, 48 16" />
+            <path d="M48 48 C48 28, 16 36, 16 16" />
+            <circle cx="32" cy="32" r="4" fill="none" stroke-width="1.5" opacity="0.4"/>
+          </svg>
+        </div>
+
+        <h1 class="landing-title">Untangle</h1>
+
+        <p class="landing-tagline">
+          A quiet place to figure out if you're facing a real problem — 
+          or if your mind is making it bigger than it is.
+        </p>
+
+        <!-- Tone Toggle -->
+        <div class="tone-toggle" role="group" aria-label="Conversation tone">
+          <button class="tone-btn active" data-tone="gentle" id="tone-gentle">
+            ☁️ Gentle
+          </button>
+          <button class="tone-btn" data-tone="direct" id="tone-direct">
+            ⚡ Cut to the chase
+          </button>
+        </div>
+
+        <button class="begin-btn" id="begin-btn">
+          Begin <span class="arrow">→</span>
+        </button>
+
+        <p style="margin-top: 32px; font-size: 0.72rem; color: var(--text-muted); letter-spacing: 0.02em;">
+          No login. Nothing stored. Fully anonymous.
+        </p>
+      </div>
+    </div>
+
+    <!-- ═══ Step Screen (Dynamic) ═══ -->
+    <div class="screen" id="screen-step">
+      <div class="step-card">
+        <div class="step-header">
+          <span class="step-label" id="step-label">Step 1</span>
+          <span class="step-divider"></span>
+          <span class="step-name" id="step-name">The Dump</span>
+        </div>
+        <div id="step-content">
+          <!-- Dynamically rendered by app.js -->
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ Verdict Screen ═══ -->
+    <div class="screen" id="screen-verdict">
+      <div class="verdict-container">
+        <div class="verdict-card" id="verdict-card-inner">
+          <div class="verdict-icon">⚖️</div>
+          <div class="verdict-type">Your verdict is loading…</div>
+          <div class="verdict-detail"></div>
+          <div class="verdict-commitment" style="display: none;">
+            <div class="verdict-commitment-label">Your next step</div>
+            <div class="verdict-commitment-text"></div>
+          </div>
+          <div class="verdict-actions">
+            <button class="verdict-action-btn" id="share-copy">
+              <span class="btn-icon">📋</span> Copy
+            </button>
+            <button class="verdict-action-btn" id="share-download">
+              <span class="btn-icon">📥</span> Save as image
+            </button>
+          </div>
+        </div>
+        <div style="margin-top: 28px;">
+          <button class="next-btn" id="verdict-continue">
+            I'm done <span class="arrow">→</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ End Screen ═══ -->
+    <div class="screen" id="screen-end">
+      <div class="end-content">
+        <div class="breathing-circle" aria-hidden="true">
+          <div class="ring"></div>
+          <div class="ring"></div>
+          <div class="ring"></div>
+          <div class="core"></div>
+        </div>
+        <p class="end-quote">You've thought about this enough.</p>
+        <p class="end-subquote">Now rest.</p>
+        <button class="restart-btn" id="restart-btn">Start over</button>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Toast -->
+  <div class="copy-toast" id="copy-toast"></div>
+
+  <!-- App Logic -->
+  <script src="app.js"></script>
+</body>
+</html>
